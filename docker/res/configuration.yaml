@@ -1,0 +1,91 @@
+service:
+  production: false
+  host: ""
+  serverBindAddr: ""
+  port: 8080
+  openMsg: "Maas Proxy Server Started!"
+  staticResourcesPath: "web"
+  enableTLS: ""
+  certPath: ""
+  keyPath: ""
+  useHash: true
+  title: "Maas"
+  skipUrls:
+    - "/api/config"
+    - "/api/health"
+    - "/api/assets"
+  allowedOrigins: ["http://localhost:4200"]
+
+log:
+  level: info # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/maas-proxy.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+  skipPaths:
+    - "/api/config"
+    - "/api/health"
+
+map:
+  initialState:
+    longitude: 12.4964
+    latitude: 41.9028 # Rome coordinates
+    zoom: 12
+  baseLayer:
+    name: "OpenStreetMap"
+    styleUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+
+authentication:
+  oauth2:
+    enable: true
+    issuer: "https://your-casdoor.example.com"
+    loginUrl: "https://your-casdoor.example.com/login/oauth/authorize"
+    logoutUrl: "https://your-casdoor.example.com/api/logout"
+    jwksUrl: "https://your-casdoor.example.com/.well-known/jwks"
+    clientId: "REPLACE_ME"
+    clientSecret: "REPLACE_ME"
+    redirectUri: "http://localhost:4200"
+    tokenEndpoint: "https://your-casdoor.example.com/api/login/oauth/access_token"
+    responseType: "code"
+    strictDiscoveryDocumentValidation: false
+    oidc: true
+    scope: "openid profile email"
+    skipIntrospection: false
+    insecureSkipVerify: true
+    skipIssuerValidation: false
+    usernameClaim: "name"
+    showDebugInformation: false
+    organization: 'your-org'
+    applicationName: 'your-app'
+  
+uiSettings:
+  url: "/assets/Federico_II_University_Logo.svg"
+  favicon: "/assets/University_Federico_II_Logo.svg"
+
+geocodingProvider: "nominatim"
+
+geocoding:
+  nominatim:
+    placeUrl: "https://nominatim.openstreetmap.org/"
+  googleMaps:
+    apiKey: ""
+    placesUrl: "https://places.googleapis.com/v1/places:autocomplete"
+    placeDetailsBaseUrl: "https://places.googleapis.com/v1/places"
+    geocodingUrl: "https://maps.googleapis.com/maps/api/geocode/json"
+
+deepLinks:
+  car_rental:
+    url: "https://www.amicarnapoli.it/"
+    requestBody: {}
+
+clients:
+  trip-manager:
+    url: "http://localhost:9090"
+    pathPrefix: "/trip"
+    authentication: true
+    skipPaths:
+      - "/trip/swagger"
+      - "/trip/api/v1/health"

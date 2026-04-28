@@ -1,0 +1,45 @@
+### maas-proxy - Example HTTP requests
+### Replace placeholders with your own values, then run with the REST Client extension.
+
+@client_id = REPLACE_ME
+@client_secret = REPLACE_ME
+@casdoor_base = https://your-casdoor.example.com
+@username = your-user
+@password = your-password
+
+### Login to Casdoor (OAuth2 password grant)
+# @name getToken
+POST {{casdoor_base}}/api/login/oauth/access_token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id={{client_id}}&client_secret={{client_secret}}&username={{username}}&password={{password}}
+
+###
+
+@token = {{getToken.response.body.access_token}}
+
+### Update Profile
+POST http://localhost:8080/api/user/update
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "username": "{{username}}",
+  "phone": "123 4567891",
+  "email": "newemail@example.com"
+}
+
+### Change Password
+POST http://localhost:8080/api/user/change-password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "oldPassword": "your-old-password",
+  "newPassword": "your-new-password"
+}
+
+### User info
+GET http://localhost:8080/api/user/info
+Content-Type: application/json
+Authorization: Bearer {{token}}
